@@ -15,6 +15,18 @@ std::vector<Triangle> STL_Loader::read_BINARY_STL_file(std::ifstream& file_strea
     std::vector<Triangle> triangles;
     triangles.reserve(num_triangles);
 
+    /*
+    
+        Below, we make a loop over all the triangles to put the im a padded vector of Triangles.
+
+        We loop over all of them again to get the max/min x, y, and z of all triangles to 
+        compute the bounding box.
+
+        But, we should probably do that here. It is not the cleanest yes, as each function should
+        do one thing, but it saves us having to loop over all the triangles again in the voxelize()
+        function later. We can prob add that later.
+    
+    */
     for (const auto& rt : raw_triangles) {
         triangles.emplace_back( Triangle{rt.normal, rt.v1, rt.v2, rt.v3} );
     }
